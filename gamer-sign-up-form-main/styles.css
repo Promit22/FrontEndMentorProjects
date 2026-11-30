@@ -1,0 +1,13 @@
+@import "./src/css/colors.css";
+
+html,
+body {
+  height: 100vh;
+  width: 100vw;
+  /* font-family: url("./assets/fonts/orbitron/static/orbitron-800.ttf") sans-serif; */
+  background: var(--Navy-950);
+}
+
+* {
+  box-sizing: border-box;
+}

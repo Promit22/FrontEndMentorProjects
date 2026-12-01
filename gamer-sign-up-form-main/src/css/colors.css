@@ -1,3 +1,12 @@
 :root {
   --Navy-950: hsl(214 60% 2%);
+  --Neutral-950: hsl(214 37% 4%);
+  --Neutral-500: hsl(211 14% 50%);
+  --Neutral-400: hsl(211 13% 55%);
+  --Neutral-100: hsl(208 49% 92%);
+  --Neutral-50: hsl(204 60% 97%);
+  --Lime-700: hsl(77 67% 39%);
+  --Lime-alpha-60: hsla(77 90% 59% / 0.6);
+  --Lime-alpha-40: hsl(77 90% 59% / 0.4);
+  --Lime-500: hsl(77 90% 59%);
 }

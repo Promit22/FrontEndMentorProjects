@@ -5,8 +5,9 @@ body {
   height: 100vh;
   width: 100vw;
   /* font-family: url("./assets/fonts/orbitron/static/orbitron-800.ttf") sans-serif; */
-  background: var(--Neutral-950);
+  background: var(--neutral-900);
   color: white;
+  padding: 0 2.5rem 0 2.5rem;
 }
 
 * {
@@ -20,6 +21,13 @@ body {
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: "JetBrainsMono";
+  src: url(./assets/fonts/jetbrains-mono/jetbrains-mono-variable.ttf);
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 main {
   width: 100%;
@@ -29,13 +37,20 @@ main {
   justify-content: center;
   align-items: center;
   position: relative;
+  column-gap: 5rem;
+
+  & > img {
+    translate: 80% 0;
+    position: absolute;
+    z-index: 1;
+  }
 }
 
 #brand-column {
   width: 100%;
   max-width: 800px;
   text-transform: uppercase;
-  font-family: "Orbitron";
+  font-family: "Orbitron", sans-serif;
 }
 
 #logo-container {
@@ -83,7 +98,7 @@ main {
       font-size: 0.5rem;
       font-weight: 400;
       letter-spacing: 2px;
-      color: var(--Neutral-100);
+      color: var(--neutral-100);
     }
     & span:last-child {
       font-size: 1.5rem;
@@ -96,7 +111,7 @@ main {
   & > #progress {
     font-size: 0.8rem;
     font-weight: 800;
-    color: var(--Neutral-500);
+    color: var(--neutral-500);
   }
 }
 
@@ -114,7 +129,7 @@ main {
       gap: 0.5rem;
       padding: 0.5rem 0 0.5rem 0;
       align-items: center;
-      color: var(--Neutral-500);
+      color: var(--neutral-500);
       opacity: 0.7;
 
       & span:first-child,
@@ -126,8 +141,97 @@ main {
       & > #dash {
         width: 100%;
         height: 1px;
-        background-color: var(--Neutral-500);
+        background-color: var(--neutral-500);
       }
     }
+  }
+}
+
+#form {
+  font-family: "JetBrainsMono", sans-serif;
+  max-width: 500px;
+  width: 100%;
+  background-color: var(--neutral-800);
+  padding: 2rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 5;
+  /* background-image: url("./assets/images/pattern-backdrop.svg"); */
+
+  & > #left-angle {
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    top: 0;
+    left: 0;
+    border-top: 2px solid var(--Lime-500);
+    border-left: 2px solid var(--Lime-500);
+  }
+
+  #reg-form {
+    min-width: 100%;
+
+    & > #form-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      padding: 0.5rem 0 1rem 0;
+      border-bottom: 1px solid var(--neutral-400);
+      margin-bottom: 0.5rem;
+
+      & span:first-child {
+        color: var(--neutral-100);
+      }
+
+      & span:last-child {
+        color: var(--neutral-600);
+      }
+    }
+
+    & > form > .field {
+      margin: 1rem 0 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      /* min-width: 100%; */
+
+      & > label {
+        color: var(--neutral-500);
+        letter-spacing: 2px;
+      }
+
+      & > input {
+        height: 3rem;
+        background-color: var(--neutral-900);
+        color: var(--neutral-100);
+        padding: 0.5rem;
+
+        &::placeholder {
+          color: var(--neutral-600);
+        }
+      }
+
+      & > .caption {
+        padding: 0;
+        margin: 0.5rem 0 0 0;
+        font-size: 0.8rem;
+        color: var(--neutral-500);
+      }
+
+      & .caption:last-child {
+        margin: 0;
+      }
+    }
+  }
+
+  & > #right-angle {
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    right: 0;
+    bottom: 0;
+    border-bottom: 2px solid var(--Lime-500);
+    border-right: 2px solid var(--Lime-500);
   }
 }

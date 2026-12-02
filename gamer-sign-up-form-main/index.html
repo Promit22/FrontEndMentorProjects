@@ -58,6 +58,55 @@
           </ul>
         </div>
       </section>
+      <section id="form">
+        <div id="left-angle"></div>
+        <div id="reg-form">
+          <div id="form-header">
+            <span>New operator</span><span>All fields required</span>
+          </div>
+          <form action="action">
+            <div class="field callsign">
+              <label for="callsign">> Callsign</label>
+              <input
+                type="text"
+                name="callsign"
+                id="callsign"
+                placeholder="eg. Vortex_07"
+              />
+              <p class="caption">3-20 characters: letters, numbers, _ or -</p>
+            </div>
+
+            <div class="field email">
+              <label for="email">> email</label>
+              <input
+                type="email"
+                name="email"
+                id="email"
+                placeholder="eg. starraider@gmail.com"
+              />
+            </div>
+
+            <div class="field password">
+              <label for="password">> Password</label>
+              <input type="password" name="password" id="password" />
+              <span class="pw-visibility"></span>
+              <div id="ps-strength-meters">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <p class="caption">At least 8 characters</p>
+            </div>
+
+            <div class="field cnf-password">
+              <label for="cnf-password">> Confirm Password</label>
+              <input type="password" name="callsign" id="callsign" />
+              <span class="pw-visibility"></span>
+            </div>
+          </form>
+          <div id="form-footer"></div>
+        </div>
+        <div id="right-angle"></div>
+      </section>
+      <img src="./assets/images/pattern-backdrop.svg" alt="" />
     </main>
 
     <!-- Brand column starts -->

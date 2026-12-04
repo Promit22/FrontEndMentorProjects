@@ -95,7 +95,7 @@
             <div class="field password">
               <label for="password">> Password</label>
               <input type="password" name="password" id="password" />
-              <button class="pw-visibility">
+              <button class="pw-visibility" type="button">
                 <img src="./assets/images/icon-eye.svg" alt="" />
               </button>
               <div id="ps-strength-meters">
@@ -107,10 +107,22 @@
             <div class="field password">
               <label for="cnf-password">> Confirm Password</label>
               <input type="password" name="cnf-password" id="cnf-password" />
-              <button class="pw-visibility">
+              <button class="pw-visibility" type="button">
                 <img src="./assets/images/icon-eye.svg" alt="" />
               </button>
             </div>
+            <div class="field term">
+              <input type="checkbox" name="term" id="term" />
+              <label for="term"
+                ><img src="./assets/images/icon-tick-16.svg" alt="agree"
+              /></label>
+              <label for="term"
+                >I accept <a href="">Terms</a> and
+                <a href="">Privacy Policy</a>
+              </label>
+            </div>
+            <button type="submit">initialze account</button>
+            <p id="log-in">Already an operator? <a href="">Log in</a></p>
           </form>
           <div id="form-footer"></div>
         </div>

@@ -10,6 +10,7 @@ body {
   padding: 0 2.5rem 0 2.5rem;
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
 }
 
 * {
@@ -40,7 +41,7 @@ main {
   justify-content: center;
   align-items: center;
   position: relative;
-  column-gap: 4rem;
+  column-gap: 10%;
   /* overflow: hidden; */
 
   & > img {
@@ -165,8 +166,8 @@ main {
 
   & > #left-angle {
     position: absolute;
-    width: 1rem;
-    height: 1rem;
+    width: 2rem;
+    height: 2rem;
     top: 0;
     left: 0;
     border-top: 2px solid var(--Lime-500);
@@ -238,8 +239,10 @@ main {
       }
     }
 
-    & > form > .field.password {
-      & > .pw-visibility {
+    & > form > .field,
+    & > form > .password {
+      & > .pw-visibility,
+      & > .ok {
         position: absolute;
         right: 1rem;
         top: 35%;
@@ -254,8 +257,12 @@ main {
         }
       }
 
+      & > .ok {
+        top: 35%;
+      }
+
       & > button:last-child {
-        top: 55%;
+        top: 60%;
       }
 
       & > #ps-strength-meters {
@@ -268,6 +275,14 @@ main {
           flex: 1;
         }
       }
+    }
+
+    & > form > .email > span:last-child {
+      top: 50%;
+    }
+
+    & > form > .password > span {
+      left: 80%;
     }
 
     & > form > .field.term {
@@ -283,9 +298,10 @@ main {
         margin-left: 0;
         appearance: none;
         background-color: var(--neutral-800);
+        cursor: pointer;
 
         &:focus {
-          border: none;
+          border: 1px solid var(--neutral-500);
         }
 
         &:checked {
@@ -301,11 +317,12 @@ main {
           position: absolute;
           height: 100%;
           left: 0.2rem;
-          top: 0.2rem;
+          top: 0.3rem;
           display: none;
+          cursor: pointer;
 
           & > img {
-            width: 100%;
+            width: 90%;
           }
         }
       }
@@ -326,6 +343,11 @@ main {
       font-family: inherit;
       font-weight: 800;
       letter-spacing: 2px;
+
+      &:focus {
+        outline: 2px solid var(--Lime-500);
+        outline-offset: 2px;
+      }
     }
 
     & > form > p {
@@ -338,12 +360,18 @@ main {
         text-decoration: underline dotted var(--neutral-600);
       }
     }
+
+    & > form > .field.term > label > a:focus,
+    & > form > p > a:focus {
+      outline: 2px solid var(--Lime-500);
+      outline-offset: 2px;
+    }
   }
 
   & > #right-angle {
     position: absolute;
-    width: 1rem;
-    height: 1rem;
+    width: 2rem;
+    height: 2rem;
     right: 0;
     bottom: 0;
     border-bottom: 2px solid var(--Lime-500);

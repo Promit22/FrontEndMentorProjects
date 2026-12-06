@@ -1,203 +1,255 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- displays site properly based on user's device -->
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <!-- displays site properly based on user's device -->
 
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="./assets/images/favicon-32x32.png"
-    />
-    <link rel="stylesheet" href="./styles.css" />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="32x32"
+            href="./assets/images/favicon-32x32.png"
+        />
+        <link rel="stylesheet" href="./styles.css" />
 
-    <title>Frontend Mentor | Gamer sign-up form</title>
+        <title>Frontend Mentor | Gamer sign-up form</title>
 
-    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-    <style>
-      .attribution {
-        font-size: 0.6875rem;
-        text-align: center;
-      }
-      .attribution a {
-        color: hsl(228, 45%, 44%);
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <section id="brand-column">
-        <div id="logo-container">
-          <img src="./assets/images/logo.svg" alt="NEONCORE logo" />
-        </div>
-        <div id="hero-text">
-          <h1>
-            <span id="slash">// </span> Join The<br />
-            Nexus
-          </h1>
-          <p>Initialize your Neoncore identity</p>
-        </div>
-        <div id="id-container">
-          <div id="operator">
-            <span>Operator id</span>
-            <span>Unassigned</span>
-          </div>
-          <div id="progress">0/5 Ready</div>
-        </div>
-        <div id="status">
-          <ul>
-            <li>
-              <span>Callsign</span><span id="dash"></span><span>Pending</span>
-            </li>
-            <li>
-              <span>Callsign</span><span id="dash"></span><span>Pending</span>
-            </li>
+        <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+        <style>
+            .attribution {
+                font-size: 0.6875rem;
+                text-align: center;
+            }
+            .attribution a {
+                color: hsl(228, 45%, 44%);
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <section id="brand-column">
+                <div id="logo-container">
+                    <img src="./assets/images/logo.svg" alt="NEONCORE logo" />
+                </div>
+                <div id="hero-text">
+                    <h1>
+                        <span id="slash">// </span> Join The<br />
+                        Nexus
+                    </h1>
+                    <p>Initialize your Neoncore identity</p>
+                </div>
+                <div id="id-container">
+                    <div id="operator">
+                        <span>Operator id</span>
+                        <span>Unassigned</span>
+                    </div>
+                    <div id="progress">0/5 Ready</div>
+                </div>
+                <div id="status">
+                    <ul>
+                        <li>
+                            <span>Callsign</span><span id="dash"></span
+                            ><span>Pending</span>
+                        </li>
+                        <li>
+                            <span>Callsign</span><span id="dash"></span
+                            ><span>Pending</span>
+                        </li>
 
-            <li>
-              <span>Callsign</span><span id="dash"></span><span>Pending</span>
-            </li>
-            <li>
-              <span>Callsign</span><span id="dash"></span><span>Pending</span>
-            </li>
-          </ul>
-        </div>
-      </section>
-      <section id="form">
-        <div id="left-angle"></div>
-        <div id="reg-form">
-          <div id="form-header">
-            <span>New operator</span><span>All fields required</span>
-          </div>
-          <form action="action">
-            <div class="field callsign">
-              <label for="callsign">> Callsign</label>
-              <input
-                type="text"
-                name="callsign"
-                id="callsign"
-                placeholder="eg. Vortex_07"
-              />
-              <span class="ok">
-                <img src="./assets/images/icon-tick-20.svg" alt="" />
-              </span>
-              <p class="caption">3-20 characters: letters, numbers, _ or -</p>
-            </div>
+                        <li>
+                            <span>Callsign</span><span id="dash"></span
+                            ><span>Pending</span>
+                        </li>
+                        <li>
+                            <span>Callsign</span><span id="dash"></span
+                            ><span>Pending</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+            <section id="form">
+                <div id="left-angle"></div>
+                <div id="reg-form">
+                    <div id="form-header">
+                        <span>New operator</span
+                        ><span>All fields required</span>
+                    </div>
+                    <form action="action">
+                        <div class="field callsign">
+                            <label for="callsign">> Callsign</label>
+                            <input
+                                type="text"
+                                name="callsign"
+                                id="callsign"
+                                placeholder="eg. Vortex_07"
+                            />
 
-            <div class="field email">
-              <label for="email">> email</label>
-              <input
-                type="email"
-                name="email"
-                id="email"
-                placeholder="eg. starraider@gmail.com"
-              />
-              <span class="ok">
-                <img src="./assets/images/icon-tick-20.svg" alt="" />
-              </span>
-            </div>
+                            <div class="icon-container">
+                                <span class="ok">
+                                    <img
+                                        src="./assets/images/icon-tick-20.svg"
+                                        alt=""
+                                    />
+                                </span>
+                            </div>
+                            <p class="caption">
+                                3-20 characters: letters, numbers, _ or -
+                            </p>
+                        </div>
 
-            <div class="field password">
-              <label for="password">> Password</label>
-              <input type="password" name="password" id="password" />
-              <span class="ok">
-                <img src="./assets/images/icon-tick-20.svg" alt="" />
-              </span>
-              <button class="pw-visibility" type="button">
-                <img src="./assets/images/icon-eye.svg" alt="" />
-              </button>
-              <div id="ps-strength-meters">
-                <span></span><span></span><span></span><span></span>
-              </div>
-              <p class="caption">At least 8 characters</p>
-            </div>
+                        <div class="field email">
+                            <label for="email">> email</label>
+                            <input
+                                type="email"
+                                name="email"
+                                id="email"
+                                placeholder="eg. starraider@gmail.com"
+                            />
 
-            <div class="field password">
-              <label for="cnf-password">> Confirm Password</label>
-              <input type="password" name="cnf-password" id="cnf-password" />
-              <span class="ok">
-                <img src="./assets/images/icon-tick-20.svg" alt="" />
-              </span>
-              <button class="pw-visibility" type="button">
-                <img src="./assets/images/icon-eye.svg" alt="" />
-              </button>
-            </div>
-            <div class="field term">
-              <input type="checkbox" name="term" id="term" />
-              <label for="term"
-                ><img src="./assets/images/icon-tick-16.svg" alt="agree"
-              /></label>
-              <label for="term"
-                >I accept <a href="">Terms</a> and
-                <a href="">Privacy Policy</a>
-              </label>
-            </div>
-            <button type="submit" class="field submit">
-              initialze account
-            </button>
-            <p id="log-in">Already an operator? <a href="">Log in</a></p>
-          </form>
-          <div id="form-footer"></div>
-        </div>
-        <div id="right-angle"></div>
-      </section>
-      <img src="./assets/images/pattern-backdrop.svg" alt="" />
-    </main>
+                            <div class="icon-container">
+                                <span class="ok">
+                                    <img
+                                        src="./assets/images/icon-tick-20.svg"
+                                        alt=""
+                                    />
+                                </span>
+                            </div>
+                        </div>
 
-    <!-- Brand column starts -->
+                        <div class="field password">
+                            <label for="password">> Password</label>
+                            <input
+                                type="password"
+                                name="password"
+                                id="password"
+                            />
 
-    <!-- NEONCORE logo -->
+                            <div class="icon-container">
+                                <span class="ok">
+                                    <img
+                                        src="./assets/images/icon-tick-20.svg"
+                                        alt=""
+                                    />
+                                </span>
+                                <button class="pw-visibility" type="button">
+                                    <img
+                                        src="./assets/images/icon-eye.svg"
+                                        alt=""
+                                    />
+                                </button>
+                            </div>
 
-    <!-- // Join the nexus Initialize your NEONCORE identity -->
+                            <div id="ps-strength-meters">
+                                <span></span><span></span><span></span
+                                ><span></span>
+                            </div>
+                            <p class="caption">At least 8 characters</p>
+                        </div>
 
-    <!-- Operator ID readout (on tablet and mobile it becomes a one-line strip: Operator ID + callsign) -->
-    <!-- Operator ID -->
-    <!-- Dynamic: ready count, then "Provisioned" after success -->
-    <!-- [0]/5 ready -->
-    <!-- Dynamic: "Unassigned" until the callsign is valid, then the callsign -->
-    <!-- Unassigned Callsign Email Password Confirm Terms -->
+                        <div class="field password">
+                            <label for="cnf-password">> Confirm Password</label>
+                            <input
+                                type="password"
+                                name="cnf-password"
+                                id="cnf-password"
+                            />
 
-    <!-- Dynamic: row statuses -->
-    <!-- Pending Required OK Locked -->
+                            <div class="icon-container">
+                                <span class="ok">
+                                    <img
+                                        src="./assets/images/icon-tick-20.svg"
+                                        alt=""
+                                    />
+                                </span>
+                                <button class="pw-visibility" type="button">
+                                    <img
+                                        src="./assets/images/icon-eye.svg"
+                                        alt=""
+                                    />
+                                </button>
+                            </div>
+                        </div>
+                        <div class="field term">
+                            <input type="checkbox" name="term" id="term" />
+                            <label for="term"
+                                ><img
+                                    src="./assets/images/icon-tick-16.svg"
+                                    alt="agree"
+                            /></label>
+                            <label for="term"
+                                >I accept <a href="">Terms</a> and
+                                <a href="">Privacy Policy</a>
+                            </label>
+                        </div>
+                        <button type="submit" class="field submit">
+                            initialze account
+                        </button>
+                        <p id="log-in">
+                            Already an operator? <a href="">Log in</a>
+                        </p>
+                    </form>
+                    <div id="form-footer"></div>
+                </div>
+                <div id="right-angle"></div>
+            </section>
+            <img src="./assets/images/pattern-backdrop.svg" alt="" />
+        </main>
 
-    <!-- Dynamic: fault codes shown on a row when its field has an error -->
-    <!-- Missing Too short Too long Bad character Malformed Mismatch -->
+        <!-- Brand column starts -->
 
-    <!-- Brand column ends -->
+        <!-- NEONCORE logo -->
 
-    <!-- Sign-up form starts -->
+        <!-- // Join the nexus Initialize your NEONCORE identity -->
 
-    <!-- New operator All fields required -->
-    <!-- Mobile -->
-    <!-- All required > Callsign e.g. Vortex_07 3–20 characters: letters, numbers, _
+        <!-- Operator ID readout (on tablet and mobile it becomes a one-line strip: Operator ID + callsign) -->
+        <!-- Operator ID -->
+        <!-- Dynamic: ready count, then "Provisioned" after success -->
+        <!-- [0]/5 ready -->
+        <!-- Dynamic: "Unassigned" until the callsign is valid, then the callsign -->
+        <!-- Unassigned Callsign Email Password Confirm Terms -->
+
+        <!-- Dynamic: row statuses -->
+        <!-- Pending Required OK Locked -->
+
+        <!-- Dynamic: fault codes shown on a row when its field has an error -->
+        <!-- Missing Too short Too long Bad character Malformed Mismatch -->
+
+        <!-- Brand column ends -->
+
+        <!-- Sign-up form starts -->
+
+        <!-- New operator All fields required -->
+        <!-- Mobile -->
+        <!-- All required > Callsign e.g. Vortex_07 3–20 characters: letters, numbers, _
     or - Enter a callsign Use at least 3 characters Use 20 characters or fewer
     Use letters, numbers, _ or - only > Email you@example.com Enter your email
     Enter a valid email, like you@example.com > Password -->
-    <!-- Show / hide password button -->
-    <!-- At least 8 characters -->
-    <!-- Dynamic: password strength -->
-    <!-- Weak Fair Good Strong Enter a password Use at least 8 characters > Confirm -->
-    <!-- password -->
-    <!-- Show / hide password button -->
-    <!-- Confirm your password Passwords don't match I accept the Terms and Privacy -->
-    <!-- Policy. Accept the terms to continue Initialize account -->
-    <!-- Loading -->
-    <!-- Transmitting_ Already an operator? Log in -->
+        <!-- Show / hide password button -->
+        <!-- At least 8 characters -->
+        <!-- Dynamic: password strength -->
+        <!-- Weak Fair Good Strong Enter a password Use at least 8 characters > Confirm -->
+        <!-- password -->
+        <!-- Show / hide password button -->
+        <!-- Confirm your password Passwords don't match I accept the Terms and Privacy -->
+        <!-- Policy. Accept the terms to continue Initialize account -->
+        <!-- Loading -->
+        <!-- Transmitting_ Already an operator? Log in -->
 
-    <!-- Sign-up form ends -->
+        <!-- Sign-up form ends -->
 
-    <!-- Success view starts -->
+        <!-- Success view starts -->
 
-    <!-- // Handshake complete Operator [callsign] provisioned. Your account is
+        <!-- // Handshake complete Operator [callsign] provisioned. Your account is
     ready. Continue to log in -->
 
-    <!-- Success view ends -->
+        <!-- Success view ends -->
 
-    <footer class="attribution">
-      Challenge by
-      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
-      Coded by <a href="#">Your Name Here</a>.
-    </footer>
-  </body>
+        <footer class="attribution">
+            Challenge by
+            <a href="https://www.frontendmentor.io?ref=challenge"
+                >Frontend Mentor</a
+            >. Coded by <a href="#">Your Name Here</a>.
+        </footer>
+    </body>
 </html>

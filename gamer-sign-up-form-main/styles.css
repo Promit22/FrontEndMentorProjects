@@ -109,7 +109,7 @@ main {
         display: flex;
         flex-direction: row;
         justify-content: space-between;
-        width: 100%;
+        width: fit-content;
         gap: 0.5rem;
 
         & span:first-child {
@@ -133,6 +133,7 @@ main {
         position: absolute;
         right: 1rem;
         top: 3.5rem;
+        width: fit-content;
         letter-spacing: 4px;
     }
 }
@@ -431,8 +432,8 @@ main {
             flex-direction: column;
             justify-content: initial;
 
-            #progress {
-                position: static;
+            & ~ #progress {
+                position: initial;
             }
             & > #status {
                 display: block;

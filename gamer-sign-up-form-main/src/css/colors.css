@@ -1,17 +1,18 @@
 :root {
-  --Navy-950: hsl(214 60% 2%);
-  --neutral-950: hsl(214 37% 4%);
-  --neutral-900: hsl(210 39% 7%);
-  --neutral-800: hsl(211 30% 13%);
-  --neutral-700: hsl(211 22% 24%);
-  --neutral-600: hsl(210 18% 42%);
-  --neutral-500: hsl(211 14% 50%);
-  --neutral-400: hsl(211 13% 55%);
-  --neutral-300: hsl(211 18% 68%);
-  --neutral-100: hsl(208 49% 92%);
-  --neutral-50: hsl(204 60% 97%);
-  --Lime-700: hsl(77 67% 39%);
-  --Lime-500: hsl(77 90% 59%);
-  --Lime-alpha-60: hsla(77 90% 59% / 0.6);
-  --Lime-alpha-40: hsl(77 90% 59% / 0.4);
+    --Navy-950: hsl(214 60% 2%);
+    --neutral-950: hsl(214 37% 4%);
+    --neutral-900: hsl(210 39% 7%);
+    --neutral-800: hsl(211 30% 13%);
+    --neutral-700: hsl(211 22% 24%);
+    --neutral-600: hsl(210 18% 42%);
+    --neutral-500: hsl(211 14% 50%);
+    --neutral-400: hsl(211 13% 55%);
+    --neutral-300: hsl(211 18% 68%);
+    --neutral-100: hsl(208 49% 92%);
+    --neutral-50: hsl(204 60% 97%);
+    --Lime-700: hsl(77 67% 39%);
+    --Lime-500: hsl(77 90% 59%);
+    --Lime-alpha-60: hsla(77 90% 59% / 0.6);
+    --Lime-alpha-40: hsl(77 90% 59% / 0.4);
+    --red-400: hsl(4 100% 74%);
 }

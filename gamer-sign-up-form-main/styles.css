@@ -240,6 +240,11 @@ main {
                 &::placeholder {
                     color: var(--neutral-600);
                 }
+
+                &:invalid {
+                    border: 1px solid var(--red-400);
+                    outline: none;
+                }
             }
 
             & > .caption {
@@ -248,11 +253,23 @@ main {
                 font-size: 0.8rem;
                 color: var(--neutral-500);
                 text-transform: lowercase;
+                display: flex;
+                align-items: center;
+                gap: 0.4rem;
+
+                & > img {
+                    /*margin-top: 0.4rem;*/
+                    margin: 0;
+                }
             }
 
             & .caption:last-child {
                 margin: 0;
                 text-transform: none;
+            }
+
+            & > .caption.warning {
+                color: var(--red-400);
             }
         }
 

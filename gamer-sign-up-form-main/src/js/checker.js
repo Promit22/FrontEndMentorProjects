@@ -1,5 +1,20 @@
-const checks = [
-  [(v) => Boolean(v.trim()), "Enter a valid name"],
+import { validateText } from "./helper.js";
+
+const textChecks = [
   [(v) => v.length < 3, "Use at least 3 characters"],
   [(v) => v.length > 20, "Max length for callsign is 20"],
 ];
+
+export const validateFormInput = (input, errField) => {
+  const value = input.value;
+  const inputType = input.type;
+  console.log(inputType);
+  if (!value.trim()) {
+    return;
+  }
+
+  if (inputType === "text") {
+    validateText(input, value, errField, textChecks);
+  } else if (inputType === "email") {
+  }
+};

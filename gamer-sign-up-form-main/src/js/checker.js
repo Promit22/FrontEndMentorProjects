@@ -1,4 +1,4 @@
-import { validateText } from "./helper.js";
+import { validateText, validateEmail } from "./helper.js";
 
 const textChecks = [
   [(v) => v.length < 3, "Use at least 3 characters"],
@@ -16,5 +16,6 @@ export const validateFormInput = (input, errField) => {
   if (inputType === "text") {
     validateText(input, value, errField, textChecks);
   } else if (inputType === "email") {
+    validateEmail(input, value, errField);
   }
 };

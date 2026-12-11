@@ -216,14 +216,17 @@ main {
             display: flex;
             flex-direction: column;
             gap: 0.5rem;
-            position: relative;
 
             & > label {
                 color: var(--neutral-500);
                 letter-spacing: 2px;
             }
 
-            & > input {
+            & > .group {
+                position: relative;
+            }
+
+            & > .group > input {
                 height: 3rem;
                 background-color: var(--neutral-900);
                 color: var(--neutral-100);
@@ -231,6 +234,7 @@ main {
                 outline: none;
                 border: 1px solid var(--neutral-500);
                 outline-offset: 2px;
+                width: 100%;
 
                 &:focus {
                     border: 1px solid var(--Lime-500);
@@ -274,10 +278,10 @@ main {
         }
 
         & > form > .field {
-            & > .icon-container {
+            & > .group > .icon-container {
                 position: absolute;
                 right: 1rem;
-                top: 40%;
+                top: 30%;
                 display: flex;
                 align-items: center;
                 column-gap: 1rem;
@@ -292,15 +296,15 @@ main {
                 & > .ok {
                     display: none;
                 }
-                /*&:focus {
+                &:focus {
                     border: 1px solid var(--Lime-500);
                     outline: none;
-                }*/
+                }
             }
 
-            & > .icon-container:last-child {
+            /*& > .icon-container:last-child {
                 top: 60%;
-            }
+            }*/
 
             & > #ps-strength-meters {
                 display: flex;
@@ -311,21 +315,48 @@ main {
                     height: 0.2rem;
                     flex: 1;
                 }
+
+                & > .weak {
+                    background-color: var(--red-400);
+                }
+
+                & > .fair {
+                    background-color: var(--amber-400);
+                }
+
+                & > .good,
+                & > .excellent {
+                    background-color: var(--Lime-500);
+                }
             }
 
             & > #ps-strength-meters ~ .caption {
                 display: flex;
                 justify-content: space-between;
+
+                & > #pw-strength {
+                    text-transform: uppercase;
+                }
+
+                /*& > .weak {
+                    color: var(--red-400);
+                }
+                & > .fair {
+                    color: var(--amber-400);
+                }
+                & > .good {
+                    color: var(--Lime-500);
+                }*/
             }
         }
 
-        & > form > .email > span:last-child {
+        /*& > form > .email > span:last-child {
             top: 50%;
         }
 
         & > form > .password > span {
             left: 80%;
-        }
+        }*/
 
         & > form > .field.term {
             flex-direction: row;
@@ -335,7 +366,7 @@ main {
             position: relative;
             margin-bottom: 4rem;
 
-            & > input {
+            & > .group > input {
                 width: 1.5rem;
                 height: 1.5rem;
                 margin-left: 0;
@@ -351,22 +382,22 @@ main {
                     background-color: var(--Lime-500);
                     /* mask-image: url("./assets/images/icon-tick-16.svg"); */
                 }
-                &:checked ~ label:nth-child(2) {
+                &:checked ~ label {
                     display: block;
                     width: 1.3rem;
                 }
+            }
 
-                & ~ label:nth-child(2) {
-                    position: absolute;
-                    height: 100%;
-                    left: 0.2rem;
-                    top: 0.3rem;
-                    display: none;
-                    cursor: pointer;
+            & > .group > label {
+                position: absolute;
+                height: 100%;
+                left: 0.2rem;
+                top: 0.3rem;
+                display: none;
+                cursor: pointer;
 
-                    & > img {
-                        width: 90%;
-                    }
+                & > img {
+                    width: 90%;
                 }
             }
 

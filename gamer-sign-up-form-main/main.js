@@ -8,13 +8,23 @@ form.addEventListener(
   "blur",
   (e) => {
     const input = e.target;
-    const errField = input.parentElement.querySelector(".caption");
-    const ok = input.nextElementSibling.querySelector(".ok");
+    const errField =
+      input.parentElement.parentElement.querySelector(".caption");
+    const ok = input.nextElementSibling
+      ? input.nextElementSibling.querySelector(".ok")
+      : "";
 
     validateFormInput(input, errField, ok);
-    /*
-    Write warning functions(todo for 10 December 2026) before 1 pm local time or be executed
-    */
   },
   true,
 );
+
+document.getElementById("password").addEventListener("input", (e) => {
+  const input = e.target;
+  const errField = input.parentElement.parentElement.querySelector(".caption");
+  const ok = input.nextElementSibling
+    ? input.nextElementSibling.querySelector(".ok")
+    : "";
+
+  validateFormInput(input, errField, ok);
+});

@@ -78,22 +78,24 @@
                     <form action="action" novalidate>
                         <div class="field callsign">
                             <label for="callsign">> Callsign</label>
-                            <input
-                                type="text"
-                                name="callsign"
-                                id="callsign"
-                                placeholder="eg. Vortex_07"
-                                minlength="3"
-                                maxlength="20"
-                            />
+                            <div class="group">
+                                <input
+                                    type="text"
+                                    name="callsign"
+                                    id="callsign"
+                                    placeholder="eg. Vortex_07"
+                                    minlength="3"
+                                    maxlength="20"
+                                />
 
-                            <div class="icon-container">
-                                <span class="ok">
-                                    <img
-                                        src="./assets/images/icon-tick-20.svg"
-                                        alt=""
-                                    />
-                                </span>
+                                <div class="icon-container">
+                                    <span class="ok">
+                                        <img
+                                            src="./assets/images/icon-tick-20.svg"
+                                            alt=""
+                                        />
+                                    </span>
+                                </div>
                             </div>
                             <p class="caption">
                                 3-20 characters: letters, numbers, _ or -
@@ -102,45 +104,51 @@
 
                         <div class="field email">
                             <label for="email">> email</label>
-                            <input
-                                type="email"
-                                name="email"
-                                id="email"
-                                placeholder="eg. starraider@gmail.com"
-                            />
 
-                            <div class="icon-container">
-                                <span class="ok">
-                                    <img
-                                        src="./assets/images/icon-tick-20.svg"
-                                        alt=""
-                                    />
-                                </span>
+                            <div class="group">
+                                <input
+                                    type="email"
+                                    name="email"
+                                    id="email"
+                                    placeholder="eg. starraider@gmail.com"
+                                />
+
+                                <div class="icon-container">
+                                    <span class="ok">
+                                        <img
+                                            src="./assets/images/icon-tick-20.svg"
+                                            alt=""
+                                        />
+                                    </span>
+                                </div>
                             </div>
-                            <p class="caption">&#8203;</p>
+
+                            <p class="caption"></p>
                         </div>
 
                         <div class="field password">
                             <label for="password">> Password</label>
-                            <input
-                                type="password"
-                                name="password"
-                                id="password"
-                            />
+                            <div class="group">
+                                <input
+                                    type="password"
+                                    name="password"
+                                    id="password"
+                                />
 
-                            <div class="icon-container">
-                                <span class="ok">
-                                    <img
-                                        src="./assets/images/icon-tick-20.svg"
-                                        alt=""
-                                    />
-                                </span>
-                                <button class="pw-visibility" type="button">
-                                    <img
-                                        src="./assets/images/icon-eye.svg"
-                                        alt=""
-                                    />
-                                </button>
+                                <div class="icon-container">
+                                    <span class="ok">
+                                        <img
+                                            src="./assets/images/icon-tick-20.svg"
+                                            alt=""
+                                        />
+                                    </span>
+                                    <button class="pw-visibility" type="button">
+                                        <img
+                                            src="./assets/images/icon-eye.svg"
+                                            alt=""
+                                        />
+                                    </button>
+                                </div>
                             </div>
 
                             <div id="ps-strength-meters">
@@ -155,34 +163,38 @@
 
                         <div class="field password">
                             <label for="cnf-password">> Confirm Password</label>
-                            <input
-                                type="password"
-                                name="cnf-password"
-                                id="cnf-password"
-                            />
+                            <div class="group">
+                                <input
+                                    type="password"
+                                    name="cnf-password"
+                                    id="cnf-password"
+                                />
 
-                            <div class="icon-container">
-                                <span class="ok">
-                                    <img
-                                        src="./assets/images/icon-tick-20.svg"
-                                        alt=""
-                                    />
-                                </span>
-                                <button class="pw-visibility" type="button">
-                                    <img
-                                        src="./assets/images/icon-eye.svg"
-                                        alt=""
-                                    />
-                                </button>
+                                <div class="icon-container">
+                                    <span class="ok">
+                                        <img
+                                            src="./assets/images/icon-tick-20.svg"
+                                            alt=""
+                                        />
+                                    </span>
+                                    <button class="pw-visibility" type="button">
+                                        <img
+                                            src="./assets/images/icon-eye.svg"
+                                            alt=""
+                                        />
+                                    </button>
+                                </div>
                             </div>
                         </div>
                         <div class="field term">
-                            <input type="checkbox" name="term" id="term" />
-                            <label for="term"
-                                ><img
-                                    src="./assets/images/icon-tick-16.svg"
-                                    alt="agree"
-                            /></label>
+                            <div class="group">
+                                <input type="checkbox" name="term" id="term" />
+                                <label for="term"
+                                    ><img
+                                        src="./assets/images/icon-tick-16.svg"
+                                        alt="agree"
+                                /></label>
+                            </div>
                             <label for="term"
                                 >I accept <a href="">Terms</a> and
                                 <a href="">Privacy Policy</a>

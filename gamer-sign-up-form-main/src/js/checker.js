@@ -1,4 +1,4 @@
-import { validateText, validateEmail } from "./helper.js";
+import { validateText, validateEmail, validatePassword } from "./helper.js";
 
 const textChecks = [
   [(v) => v.length < 3, "Use at least 3 characters"],
@@ -17,5 +17,11 @@ export const validateFormInput = (input, errField, ok) => {
     validateText(input, value, errField, ok, textChecks);
   } else if (inputType === "email") {
     validateEmail(input, value, errField, ok);
+  } else if (inputType === "password") {
+    const strength = input.parentElement.parentElement.querySelector(
+      "#ps-strength-meters",
+    );
+    const sgtStatus = errField.querySelector("#pw-strength");
+    validatePassword(input, value, strength, sgtStatus, ok);
   }
 };

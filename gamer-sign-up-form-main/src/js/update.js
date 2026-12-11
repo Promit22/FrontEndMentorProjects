@@ -1,5 +1,6 @@
 export function showWarning(input, errField, ok, errText) {
-  errField.replaceChildren();
+  if (errField.textContent) errField.replaceChildren();
+
   errField.textContent = errText;
   errField.prepend(generateWarningSign());
   errField.classList.add("warning");

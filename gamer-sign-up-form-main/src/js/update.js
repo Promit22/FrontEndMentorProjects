@@ -1,8 +1,9 @@
-export function showWarning(input, errField, errText) {
+export function showWarning(input, errField, ok, errText) {
   errField.replaceChildren();
   errField.textContent = errText;
   errField.prepend(generateWarningSign());
   errField.classList.add("warning");
+  ok.style.display = "none";
   input.focus();
 }
 

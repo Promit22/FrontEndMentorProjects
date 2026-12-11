@@ -9,8 +9,9 @@ form.addEventListener(
   (e) => {
     const input = e.target;
     const errField = input.parentElement.querySelector(".caption");
+    const ok = input.nextElementSibling.querySelector(".ok");
 
-    validateFormInput(input, errField);
+    validateFormInput(input, errField, ok);
     /*
     Write warning functions(todo for 10 December 2026) before 1 pm local time or be executed
     */

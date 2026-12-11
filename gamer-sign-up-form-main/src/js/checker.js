@@ -5,7 +5,7 @@ const textChecks = [
   [(v) => v.length > 20, "Max length for callsign is 20"],
 ];
 
-export const validateFormInput = (input, errField) => {
+export const validateFormInput = (input, errField, ok) => {
   const value = input.value;
   const inputType = input.type;
   console.log(inputType);
@@ -14,8 +14,8 @@ export const validateFormInput = (input, errField) => {
   }
 
   if (inputType === "text") {
-    validateText(input, value, errField, textChecks);
+    validateText(input, value, errField, ok, textChecks);
   } else if (inputType === "email") {
-    validateEmail(input, value, errField);
+    validateEmail(input, value, errField, ok);
   }
 };

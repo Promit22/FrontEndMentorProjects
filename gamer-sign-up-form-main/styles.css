@@ -288,6 +288,10 @@ main {
                     border: none;
                     cursor: pointer;
                 }
+
+                & > .ok {
+                    display: none;
+                }
                 /*&:focus {
                     border: 1px solid var(--Lime-500);
                     outline: none;
@@ -307,6 +311,11 @@ main {
                     height: 0.2rem;
                     flex: 1;
                 }
+            }
+
+            & > #ps-strength-meters ~ .caption {
+                display: flex;
+                justify-content: space-between;
             }
         }
 

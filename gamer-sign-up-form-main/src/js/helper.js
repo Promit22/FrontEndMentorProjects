@@ -64,6 +64,21 @@ export const validatePassword = (input, value, strength, sgtStatus, ok) => {
   }
 };
 
-export const toggleVisibility = (btn) => {
-  btn.parentElement.previousElementSibling.type = "text";
+export const toggleVisibility = (img) => {
+  // console.log(
+  //   btn,
+  //   btn.parentElement,
+  //   btn,
+  //   btn.parentElement.previousElementSibling,
+  //   "btn data",
+  // );
+  const btn = img.closest("button");
+  const input = btn.parentElement.previousElementSibling;
+  if (input.type === "password") {
+    input.type = "text";
+    img.src = "./assets/images/icon-eye.svg";
+  } else {
+    input.type = "password";
+    img.src = "./assets/images/icon-eye-off.svg";
+  }
 };

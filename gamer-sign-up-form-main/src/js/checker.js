@@ -7,7 +7,7 @@ const textChecks = [
 
 export const validateFormInput = (input, errField, ok) => {
   const value = input.value;
-  const inputType = input.type;
+  const inputType = input.dataset.validate;
   console.log(inputType);
   if (!value.trim()) {
     return;

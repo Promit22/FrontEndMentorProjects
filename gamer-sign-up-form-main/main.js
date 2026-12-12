@@ -1,4 +1,5 @@
 import { validateFormInput } from "./src/js/checker.js";
+import { toggleVisibility } from "./src/js/helper.js";
 
 const form = document.getElementById("reg-form").querySelector("form");
 console.log(form);
@@ -27,4 +28,8 @@ document.getElementById("password").addEventListener("input", (e) => {
     : "";
 
   validateFormInput(input, errField, ok);
+});
+
+form.querySelector(".pw-visibility").addEventListener("click", (e) => {
+  toggleVisibility(e.target);
 });

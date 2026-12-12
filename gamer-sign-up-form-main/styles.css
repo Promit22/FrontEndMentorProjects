@@ -262,7 +262,6 @@ main {
                 gap: 0.4rem;
 
                 & > img {
-                    /*margin-top: 0.4rem;*/
                     margin: 0;
                 }
             }
@@ -302,10 +301,6 @@ main {
                 }
             }
 
-            /*& > .icon-container:last-child {
-                top: 60%;
-            }*/
-
             & > #ps-strength-meters {
                 display: flex;
                 gap: 0.2rem;
@@ -315,19 +310,22 @@ main {
                     height: 0.2rem;
                     flex: 1;
                 }
+            }
 
-                & > .weak {
-                    background-color: var(--red-400);
-                }
+            & > #ps-strength-meters.good span:nth-child(-n + 3) {
+                background: var(--Lime-500);
+            }
 
-                & > .fair {
-                    background-color: var(--amber-400);
-                }
+            & > #ps-strength-meters.fair span:nth-child(-n + 2) {
+                background: var(--amber-400);
+            }
 
-                & > .good,
-                & > .excellent {
-                    background-color: var(--Lime-500);
-                }
+            & > #ps-strength-meters.weak span:first-child {
+                background: var(--red-400);
+            }
+
+            & > #ps-strength-meters.excellent span {
+                background: var(--Lime-500);
             }
 
             & > #ps-strength-meters ~ .caption {
@@ -337,26 +335,8 @@ main {
                 & > #pw-strength {
                     text-transform: uppercase;
                 }
-
-                /*& > .weak {
-                    color: var(--red-400);
-                }
-                & > .fair {
-                    color: var(--amber-400);
-                }
-                & > .good {
-                    color: var(--Lime-500);
-                }*/
             }
         }
-
-        /*& > form > .email > span:last-child {
-            top: 50%;
-        }
-
-        & > form > .password > span {
-            left: 80%;
-        }*/
 
         & > form > .field.term {
             flex-direction: row;
@@ -380,7 +360,6 @@ main {
 
                 &:checked {
                     background-color: var(--Lime-500);
-                    /* mask-image: url("./assets/images/icon-tick-16.svg"); */
                 }
                 &:checked ~ label {
                     display: block;

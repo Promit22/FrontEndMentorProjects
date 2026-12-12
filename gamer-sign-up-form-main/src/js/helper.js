@@ -32,33 +32,38 @@ export const validateEmail = (input, value, errField, ok) => {
 };
 
 export const validatePassword = (input, value, strength, sgtStatus, ok) => {
-  const length = value.length >= 8;
-  const upper = /[A-Z]/.test(value);
-  const lower = /[a-z]/.test(value);
-  const number = /[0-9]/.test(value);
-  const special = /[!@#$%^&*]/.test(value);
+  const requirements = [
+    value.length >= 8,
+    /[A-Z]/.test(value),
+    /[a-z]/.test(value),
+    /[0-9]/.test(value),
+    /[!@#$%^&*]/.test(value),
+  ];
 
-  const passed = [length, upper, lower, number, special].filter(Boolean).length;
+  const passed = requirements.filter(Boolean).length;
 
-  const strengths = Array.from(strength.children);
-  console.log(strengths);
+  const levels = [
+    { name: "weak", threshold: 1, color: "var(--red-400)" },
+    { name: "fair", threshold: 2, color: "var(--amber-400)" },
+    { name: "good", threshold: 4, color: "var(--Lime-500)" },
+    { name: "excellent", threshold: 5, color: "var(--Lime-500)" },
+  ];
 
-  if (passed === 5) {
-    strengths.forEach((s) => s.classList.add("excellent"));
-    sgtStatus.textContent = "Excellent";
-    sgtStatus.style.color = "var(--Lime-500)";
-  } else if (passed >= 4) {
-    strengths.slice(0, 3).forEach((s) => s.classList.add("good"));
-    strengths.slice(3).forEach((s) => s.classList.remove("good"));
-    sgtStatus.textContent = "Good";
-    sgtStatus.style.color = "var(--Lime-500)";
-  } else if (passed > 1) {
-    strengths.slice(0, 2).forEach((s) => s.classList.add("fair"));
-    sgtStatus.textContent = "Fair";
-    sgtStatus.style.color = "var(--amber-400)";
-  } else {
-    strengths[0].classList.add("weak");
-    sgtStatus.textContent = "Weak";
-    sgtStatus.style.color = "var(--red-400";
+  const level = levels.findLast((item) => passed >= item.threshold);
+
+  const strengths = [...strength.children];
+
+  strengths.forEach((s) => {
+    s.classList.remove("weak", "fair", "good", "excellent");
+  });
+
+  if (level) {
+    strength.className = level.name;
+    sgtStatus.textContent = level.name;
+    sgtStatus.style.color = level.color;
   }
+};
+
+export const toggleVisibility = (btn) => {
+  btn.parentElement.previousElementSibling.type = "text";
 };

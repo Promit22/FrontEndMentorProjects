@@ -18,3 +18,17 @@ function generateWarningSign() {
   img.alt = "error";
   return img;
 }
+
+export const toggleVisibility = (btn) => {
+  console.log("called togglevisibility");
+
+  // const btn = img.closest("button");
+  const input = btn.parentElement.previousElementSibling;
+  if (input.type === "password") {
+    input.type = "text";
+    img.src = "./assets/images/icon-eye.svg";
+  } else {
+    input.type = "password";
+    img.src = "./assets/images/icon-eye-off.svg";
+  }
+};

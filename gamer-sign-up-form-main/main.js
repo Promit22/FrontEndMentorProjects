@@ -1,10 +1,10 @@
 import { validateFormInput } from "./src/js/checker.js";
-import { toggleVisibility } from "./src/js/helper.js";
+import { toggleVisibility } from "./src/js/update.js";
 
 const form = document.getElementById("reg-form").querySelector("form");
 console.log(form);
 
-form.addEventListener("invalid", (e) => e.preventDefault(), true);
+// form.addEventListener("invalid", (e) => e.preventDefault(), true);
 form.addEventListener(
   "blur",
   (e) => {
@@ -30,6 +30,11 @@ document.getElementById("password").addEventListener("input", (e) => {
   validateFormInput(input, errField, ok);
 });
 
-form.querySelector(".pw-visibility").addEventListener("click", (e) => {
-  toggleVisibility(e.target);
-});
+const eyes = form.getElementsByClassName("pw-visibility");
+console.log(eyes);
+
+for (const eye of eyes) {
+  eye.addEventListener("click", (e) => {
+    toggleVisibility(e.currentTarget);
+  });
+}

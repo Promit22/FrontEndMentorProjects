@@ -1,4 +1,9 @@
-import { validateText, validateEmail, validatePassword } from "./helper.js";
+import {
+  validateText,
+  validateEmail,
+  validatePassword,
+  confirmPassword,
+} from "./helper.js";
 
 const textChecks = [
   [(v) => v.length < 3, "Use at least 3 characters"],
@@ -23,5 +28,10 @@ export const validateFormInput = (input, errField, ok) => {
     );
     const sgtStatus = errField.querySelector("#pw-strength");
     validatePassword(input, value, strength, sgtStatus, ok);
+  } else if (inputType === "cnf-password") {
+    confirmPassword(input, value, errField, ok);
+  } else {
+    // termAgree(input, )
+    console.log("checked", input.checked, value);
   }
 };

@@ -54,7 +54,7 @@ export const validatePassword = (input, value, strength, sgtStatus, ok) => {
   const strengths = [...strength.children];
 
   strengths.forEach((s) => {
-    s.classList.remove("weak", "fair", "good", "excellent");
+    s.classList.remove("Weak", "Fair", "Strong", "Excellent");
   });
 
   if (level) {
@@ -62,4 +62,22 @@ export const validatePassword = (input, value, strength, sgtStatus, ok) => {
     sgtStatus.textContent = level.name;
     sgtStatus.style.color = level.color;
   }
+  value.length >= 8
+    ? (ok.style.display = "block")
+    : (ok.style.display = "none");
+};
+
+export const confirmPassword = (input, value, errField, ok) => {
+  const password = document.getElementById("password").value;
+  const matched = value === password;
+  if (!matched) {
+    if (!password.trim()) {
+      showWarning(input, errField, ok, "Set a password first!");
+      return;
+    }
+    showWarning(input, errField, ok, "Password don't match!");
+    return;
+  }
+  ok.style.display = "block";
+  errField.textContent = "";
 };

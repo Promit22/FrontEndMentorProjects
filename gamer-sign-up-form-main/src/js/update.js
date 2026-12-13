@@ -19,16 +19,35 @@ function generateWarningSign() {
   return img;
 }
 
-export const toggleVisibility = (btn) => {
-  console.log("called togglevisibility");
+// export const toggleVisibility = (btn) => {
+//   console.log("called togglevisibility");
 
-  // const btn = img.closest("button");
-  const input = btn.parentElement.previousElementSibling;
-  if (input.type === "password") {
+//   // const btn = img.closest("button");
+//   const input = btn.parentElement.previousElementSibling;
+//   if (input.type === "password") {
+//     input.type = "text";
+//     img.src = "./assets/images/icon-eye.svg";
+//   } else {
+//     input.type = "password";
+//     img.src = "./assets/images/icon-eye-off.svg";
+//   }
+// };
+
+export const toggleVisibility = (btn) => {
+  const field = btn.closest(".field.password");
+  const input = field.querySelector("input");
+  const img = btn.querySelectorAll("img");
+
+  const show = input.type === "password";
+  img.forEach((img) => {
+    img.classList.contains("hide")
+      ? img.classList.remove("hide")
+      : img.classList.add("hide");
+  });
+
+  if (show) {
     input.type = "text";
-    img.src = "./assets/images/icon-eye.svg";
   } else {
     input.type = "password";
-    img.src = "./assets/images/icon-eye-off.svg";
   }
 };

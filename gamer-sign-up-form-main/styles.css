@@ -290,6 +290,10 @@ main {
           background-color: transparent;
           border: none;
           cursor: pointer;
+
+          & > .hide {
+            display: none;
+          }
         }
 
         & > .ok {
@@ -388,7 +392,7 @@ main {
       & > p {
         position: absolute;
         left: 0;
-        top: 140%;
+        top: 100%;
       }
     }
 

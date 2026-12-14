@@ -1,5 +1,6 @@
 import { validateFormInput } from "./src/js/checker.js";
 import { toggleVisibility } from "./src/js/update.js";
+import { checkAllFields } from "./src/js/helper.js";
 
 const form = document.getElementById("reg-form").querySelector("form");
 console.log(form);
@@ -9,8 +10,7 @@ form.addEventListener(
   "input",
   (e) => {
     const input = e.target;
-    const errField =
-      input.parentElement.parentElement.querySelector(".caption");
+    const errField = input.closest(".field").querySelector(".caption");
     const ok = input.nextElementSibling
       ? input.nextElementSibling.querySelector(".ok")
       : "";
@@ -45,4 +45,16 @@ form.addEventListener("click", (e) => {
     return;
   }
   toggleVisibility(btn);
+});
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  console.log("form submitted");
+  const formData = new FormData(form);
+
+  console.log(formData.entries());
+
+  formData.forEach((v, k) => {
+    checkAllFields(k);
+  });
 });

@@ -1,3 +1,4 @@
+import { validateFormInput } from "./checker.js";
 import { normalizeText, showWarning } from "./update.js";
 
 export const validateText = (input, value, errField, ok, textChecks) => {
@@ -31,7 +32,23 @@ export const validateEmail = (input, value, errField, ok) => {
   normalizeText(errField);
 };
 
-export const validatePassword = (input, value, strength, sgtStatus, ok) => {
+export const validatePassword = (
+  input,
+  value,
+  errField,
+  strength,
+  sgtStatus,
+  ok,
+) => {
+  console.log(value);
+
+  if (!value) {
+    showWarning(input, errField, ok, "Password field cannot be empty!");
+    return;
+  } else {
+  }
+
+  normalizeText(errField);
   const requirements = [
     value.length >= 8,
     /[A-Z]/.test(value),
@@ -61,6 +78,7 @@ export const validatePassword = (input, value, strength, sgtStatus, ok) => {
     strength.className = level.name;
     sgtStatus.textContent = level.name;
     sgtStatus.style.color = level.color;
+    return;
   }
   value.length >= 8
     ? (ok.style.display = "block")
@@ -80,4 +98,14 @@ export const confirmPassword = (input, value, errField, ok) => {
   }
   ok.style.display = "block";
   errField.textContent = "";
+};
+
+export const checkAllFields = (k) => {
+  const input = document.getElementById(k);
+  const field = input.closest(".field");
+  const errField = field.querySelector(".caption");
+  const ok = input.nextElementSibling
+    ? input.nextElementSibling.querySelector(".ok")
+    : "";
+  validateFormInput(input, errField, ok);
 };

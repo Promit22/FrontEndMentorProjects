@@ -27,7 +27,7 @@ export const validateFormInput = (input, errField, ok) => {
       "#ps-strength-meters",
     );
     const sgtStatus = errField.querySelector("#pw-strength");
-    validatePassword(input, value, strength, sgtStatus, ok);
+    validatePassword(input, value, errField, strength, sgtStatus, ok);
   } else if (inputType === "cnf-password") {
     confirmPassword(input, value, errField, ok);
   } else {

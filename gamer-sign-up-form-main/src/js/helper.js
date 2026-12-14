@@ -40,13 +40,15 @@ export const validatePassword = (
   sgtStatus,
   ok,
 ) => {
-  console.log(value);
+  console.log(value.length);
 
-  if (!value) {
-    showWarning(input, errField, ok, "Password field cannot be empty!");
-    return;
-  } else {
-  }
+  // if (value.length < 8 || value === "") {
+  //   console.log("value is empty should show warning");
+
+  //   showWarning(input, errField, ok, "Password field cannot be empty!");
+  //   return;
+  // } else {
+  // }
 
   normalizeText(errField);
   const requirements = [
@@ -88,6 +90,8 @@ export const validatePassword = (
 export const confirmPassword = (input, value, errField, ok) => {
   const password = document.getElementById("password").value;
   const matched = value === password;
+  console.log(value, "value", password, "password");
+
   if (!matched) {
     if (!password.trim()) {
       showWarning(input, errField, ok, "Set a password first!");

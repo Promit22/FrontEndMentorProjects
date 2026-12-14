@@ -14,9 +14,19 @@ export const validateFormInput = (input, errField, ok) => {
   const value = input.value;
   const inputType = input.dataset.validate;
   console.log(inputType);
-  if (!value.trim()) {
+  console.log("call for submit", input, value);
+
+  if (
+    inputType !== "password" &&
+    inputType !== "cnf-password" &&
+    !value.trim()
+  ) {
+    console.log("in the p/cf/space check");
+
     return;
   }
+
+  console.log("came past the p/cf/space  check");
 
   if (inputType === "text") {
     validateText(input, value, errField, ok, textChecks);

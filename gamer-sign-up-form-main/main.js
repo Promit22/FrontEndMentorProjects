@@ -55,6 +55,8 @@ form.addEventListener("submit", (e) => {
   console.log(formData.entries());
 
   formData.forEach((v, k) => {
+    console.log("looping through the fields for error");
+
     checkAllFields(k);
   });
 });

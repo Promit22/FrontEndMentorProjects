@@ -4,6 +4,9 @@ export function showWarning(input, errField, ok, errText) {
   errField.textContent = errText;
   errField.prepend(generateWarningSign());
   errField.classList.add("warning");
+  input.dataset.validate === "password"
+    ? (errField.style.justifyContent = "flex-start")
+    : "";
   ok.style.display = "none";
   input.focus();
 }

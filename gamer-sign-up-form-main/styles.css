@@ -335,6 +335,7 @@ main {
       & > #ps-strength-meters ~ .caption {
         display: flex;
         justify-content: space-between;
+        align-items: center;
 
         & > #pw-strength {
           text-transform: uppercase;

@@ -59,6 +59,10 @@ export const validatePassword = (
     /[!@#$%^&*]/.test(value),
   ];
 
+  if (value.length < 8) {
+    showWarning(input, errField, ok, "At least 8 character!");
+    return;
+  }
   const passed = requirements.filter(Boolean).length;
 
   const levels = [
@@ -82,9 +86,8 @@ export const validatePassword = (
     sgtStatus.style.color = level.color;
     return;
   }
-  value.length >= 8
-    ? (ok.style.display = "block")
-    : (ok.style.display = "none");
+
+  ok.style.display = "block";
 };
 
 export const confirmPassword = (input, value, errField, ok) => {

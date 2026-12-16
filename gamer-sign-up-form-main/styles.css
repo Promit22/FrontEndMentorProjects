@@ -332,14 +332,29 @@ main {
         background: var(--Lime-500);
       }
 
-      & > #ps-strength-meters ~ .caption {
+      & > .caption > #default-content {
         display: flex;
         justify-content: space-between;
         align-items: center;
+        width: 100%;
 
         & > #pw-strength {
           text-transform: uppercase;
         }
+      }
+
+      & > .caption.is-error {
+        & > #default-content {
+          display: none;
+        }
+        & > #err-content {
+          display: inline;
+        }
+      }
+
+      & > .caption > #err-content {
+        display: none;
+        color: var(--red-400);
       }
     }
 

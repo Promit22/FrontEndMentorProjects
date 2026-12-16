@@ -1,10 +1,8 @@
 import { validateFormInput } from "./checker.js";
-import { normalizeText, showWarning } from "./update.js";
+import { normalizeText, showWarning, toggleErrVisibility } from "./update.js";
 
 export const validateText = (input, value, errField, ok, textChecks) => {
   const result = textChecks.find(([check]) => check(value));
-  console.log(result);
-
   if (result) {
     showWarning(input, errField, ok, result[1]);
     return;
@@ -17,7 +15,6 @@ export const validateText = (input, value, errField, ok, textChecks) => {
 export const validateEmail = (input, value, errField, ok) => {
   const check = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const result = check.test(value);
-  console.log("in validate email", result);
   if (!result) {
     showWarning(
       input,
@@ -40,17 +37,13 @@ export const validatePassword = (
   sgtStatus,
   ok,
 ) => {
-  console.log(value.length);
+  if (value.length < 8) {
+    toggleErrVisibility(errField);
+    input.focus();
+    return;
+  }
+  errField.classList.remove("is-error");
 
-  // if (value.length < 8 || value === "") {
-  //   console.log("value is empty should show warning");
-
-  //   showWarning(input, errField, ok, "Password field cannot be empty!");
-  //   return;
-  // } else {
-  // }
-
-  normalizeText(errField);
   const requirements = [
     value.length >= 8,
     /[A-Z]/.test(value),
@@ -59,10 +52,6 @@ export const validatePassword = (
     /[!@#$%^&*]/.test(value),
   ];
 
-  if (value.length < 8) {
-    showWarning(input, errField, ok, "At least 8 character!");
-    return;
-  }
   const passed = requirements.filter(Boolean).length;
 
   const levels = [
@@ -93,8 +82,6 @@ export const validatePassword = (
 export const confirmPassword = (input, value, errField, ok) => {
   const password = document.getElementById("password").value;
   const matched = value === password;
-  console.log(value, "value", password, "password");
-
   if (!matched) {
     if (!password.trim()) {
       showWarning(input, errField, ok, "Set a password first!");

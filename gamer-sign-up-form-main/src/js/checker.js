@@ -13,14 +13,18 @@ const textChecks = [
 export const validateFormInput = (input, errField, ok) => {
   const value = input.value;
   const inputType = input.dataset.validate;
-  if (
-    inputType !== "password" &&
-    inputType !== "cnf-password" &&
-    !value.trim()
-  ) {
-    return;
-  }
+  // if (
+  //   inputType !== "password" &&
+  //   inputType !== "cnf-password" &&
+  //   !value.trim()
+  // ) {
+  //   return;
+  // }
+  console.log("non password text");
+
   if (inputType === "text") {
+    console.log("value", value);
+
     validateText(input, value, errField, ok, textChecks);
   } else if (inputType === "email") {
     validateEmail(input, value, errField, ok);

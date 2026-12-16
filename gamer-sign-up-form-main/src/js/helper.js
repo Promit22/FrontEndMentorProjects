@@ -3,6 +3,8 @@ import { normalizeText, showWarning, toggleErrVisibility } from "./update.js";
 
 export const validateText = (input, value, errField, ok, textChecks) => {
   const result = textChecks.find(([check]) => check(value));
+  console.log("result", result);
+
   if (result) {
     showWarning(input, errField, ok, result[1]);
     return;
@@ -37,7 +39,7 @@ export const validatePassword = (
   sgtStatus,
   ok,
 ) => {
-  if (value.length < 8) {
+  if (value.length === 0) {
     toggleErrVisibility(errField);
     input.focus();
     return;
@@ -73,10 +75,11 @@ export const validatePassword = (
     strength.className = level.name;
     sgtStatus.textContent = level.name;
     sgtStatus.style.color = level.color;
+    ok.style.display = "block";
     return;
   }
 
-  ok.style.display = "block";
+  ok.style.display = "none";
 };
 
 export const confirmPassword = (input, value, errField, ok) => {
@@ -95,11 +98,15 @@ export const confirmPassword = (input, value, errField, ok) => {
 };
 
 export const checkAllFields = (k) => {
+  console.log("called checkallfields", k);
+
   const input = document.getElementById(k);
   const field = input.closest(".field");
   const errField = field.querySelector(".caption");
   const ok = input.nextElementSibling
     ? input.nextElementSibling.querySelector(".ok")
     : "";
+  console.log(input, field, errField, ok);
+
   validateFormInput(input, errField, ok);
 };

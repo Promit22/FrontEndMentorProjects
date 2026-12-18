@@ -25,17 +25,17 @@ export const validateFormInput = (input, errField, ok) => {
   if (inputType === "text") {
     console.log("value", value);
 
-    validateText(input, value, errField, ok, textChecks);
+    return validateText(input, value, errField, ok, textChecks);
   } else if (inputType === "email") {
-    validateEmail(input, value, errField, ok);
+    return validateEmail(input, value, errField, ok);
   } else if (inputType === "password") {
     const strength = input.parentElement.parentElement.querySelector(
       "#ps-strength-meters",
     );
     const sgtStatus = errField.querySelector("#pw-strength");
-    validatePassword(input, value, errField, strength, sgtStatus, ok);
+    return validatePassword(input, value, errField, strength, sgtStatus, ok);
   } else if (inputType === "cnf-password") {
-    confirmPassword(input, value, errField, ok);
+    return confirmPassword(input, value, errField, ok);
   } else {
     // termAgree(input, )
   }

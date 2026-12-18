@@ -9,6 +9,7 @@ export function showWarning(input, errField, ok, errText) {
     : "";
   ok.style.display = "none";
   input.focus();
+  return;
 }
 
 export function normalizeText(errField) {

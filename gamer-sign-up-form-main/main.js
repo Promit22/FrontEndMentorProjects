@@ -29,6 +29,10 @@ form.addEventListener("submit", (e) => {
   e.preventDefault();
   const formData = new FormData(form);
   formData.forEach((v, k) => {
-    checkAllFields(k);
+    const passed = checkAllFields(k);
+    console.log(passed);
+
+    if (!passed) return;
   });
+  console.log("everything is alright proceed to submission");
 });

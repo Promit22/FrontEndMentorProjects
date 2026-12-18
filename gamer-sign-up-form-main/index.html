@@ -49,17 +49,25 @@
         <div id="status">
           <ul>
             <li>
-              <span>Callsign</span><span id="dash"></span><span>Pending</span>
+              <span>Callsign</span><span id="dash"></span
+              ><span id="callsign-status">Pending</span>
             </li>
             <li>
-              <span>Callsign</span><span id="dash"></span><span>Pending</span>
+              <span>Email</span><span id="dash"></span
+              ><span id="email-status">Pending</span>
             </li>
 
             <li>
-              <span>Callsign</span><span id="dash"></span><span>Pending</span>
+              <span>Password</span><span id="dash"></span
+              ><span id="password-status">Pending</span>
             </li>
             <li>
-              <span>Callsign</span><span id="dash"></span><span>Pending</span>
+              <span>Confirm</span><span id="dash"></span
+              ><span id="cnf-password-status">Pending</span>
+            </li>
+            <li>
+              <span>Terms</span><span id="dash"></span
+              ><span id="cnf-password-status">Pending</span>
             </li>
           </ul>
         </div>
@@ -112,7 +120,7 @@
                 </div>
               </div>
 
-              <p class="caption"></p>
+              <p class="caption" aria-live="polite"></p>
             </div>
 
             <div class="field password">
@@ -124,7 +132,6 @@
                   id="password"
                   data-validate="password"
                   min="8"
-                  required
                 />
 
                 <div class="icon-container">
@@ -146,12 +153,15 @@
                 <span></span><span></span><span></span><span></span>
               </div>
 
-              <p class="caption">
+              <p class="caption" aria-live="polite">
                 <span id="default-content">
                   At least 8 characters
                   <span id="pw-strength">Weak</span>
                 </span>
-                <span id="err-content"> At least 8 characters! </span>
+                <span id="err-content"
+                  ><img src="./assets/images/icon-alert.svg" alt="" /> At least
+                  8 characters!
+                </span>
               </p>
             </div>
 
@@ -179,7 +189,7 @@
                   </button>
                 </div>
               </div>
-              <p class="caption"></p>
+              <p class="caption" aria-live="polite"></p>
             </div>
             <div class="field term">
               <div class="group">
@@ -198,7 +208,7 @@
                 >I accept <a href="">Terms</a> and
                 <a href="">Privacy Policy</a>
               </label>
-              <p class="caption">At least 8 characters</p>
+              <p class="caption" aria-live="polite">At least 8 characters</p>
             </div>
             <button type="submit" class="submit">initialze account</button>
             <p id="log-in">Already an operator? <a href="">Log in</a></p>

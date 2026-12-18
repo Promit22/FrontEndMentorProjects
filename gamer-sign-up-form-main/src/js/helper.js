@@ -7,11 +7,12 @@ export const validateText = (input, value, errField, ok, textChecks) => {
 
   if (result) {
     showWarning(input, errField, ok, result[1]);
-    return;
+    return false;
   }
   errField.textContent = "3-20 characters: letters, numbers, _ or -";
   ok.style.display = "block";
   normalizeText(errField);
+  return true;
 };
 
 export const validateEmail = (input, value, errField, ok) => {
@@ -24,11 +25,12 @@ export const validateEmail = (input, value, errField, ok) => {
       ok,
       "That doesn't look like a valid email. Proceed if it's intentional.",
     );
-    return;
+    return true;
   }
   errField.textContent = "";
   ok.style.display = "block";
   normalizeText(errField);
+  return true;
 };
 
 export const validatePassword = (
@@ -42,9 +44,11 @@ export const validatePassword = (
   if (value.length === 0) {
     toggleErrVisibility(errField);
     input.focus();
-    return;
+    input.setCustomValidity("Use at least 8 characters!");
+    return false;
   }
   errField.classList.remove("is-error");
+  input.setCustomValidity("");
 
   const requirements = [
     value.length >= 8,
@@ -76,10 +80,11 @@ export const validatePassword = (
     sgtStatus.textContent = level.name;
     sgtStatus.style.color = level.color;
     ok.style.display = "block";
-    return;
+    return true;
   }
 
   ok.style.display = "none";
+  return true;
 };
 
 export const confirmPassword = (input, value, errField, ok) => {
@@ -88,13 +93,14 @@ export const confirmPassword = (input, value, errField, ok) => {
   if (!matched) {
     if (!password.trim()) {
       showWarning(input, errField, ok, "Set a password first!");
-      return;
+      return false;
     }
     showWarning(input, errField, ok, "Password don't match!");
-    return;
+    return false;
   }
   ok.style.display = "block";
   errField.textContent = "";
+  return true;
 };
 
 export const checkAllFields = (k) => {
@@ -108,5 +114,8 @@ export const checkAllFields = (k) => {
     : "";
   console.log(input, field, errField, ok);
 
-  validateFormInput(input, errField, ok);
+  const passed = validateFormInput(input, errField, ok);
+  console.log("passed from checkfields", passed);
+
+  return passed;
 };

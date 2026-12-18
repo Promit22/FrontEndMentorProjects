@@ -25,14 +25,29 @@ form.addEventListener("click", (e) => {
   toggleVisibility(btn);
 });
 
+// form.addEventListener("submit", (e) => {
+//   e.preventDefault();
+//   const formData = new FormData(form);
+//   formData.forEach((v, k) => {
+//     const passed = checkAllFields(k);
+//     console.log(passed);
+
+//     if (!passed) return;
+//   });
+//   console.log("everything is alright proceed to submission");
+// });
+
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   const formData = new FormData(form);
-  formData.forEach((v, k) => {
-    const passed = checkAllFields(k);
-    console.log(passed);
 
-    if (!passed) return;
+  const allPassed = Array.from(formData.keys()).every((key) => {
+    const passed = checkAllFields(key);
+    console.log(key, passed);
+    return passed;
   });
+
+  if (!allPassed) return;
+
   console.log("everything is alright proceed to submission");
 });

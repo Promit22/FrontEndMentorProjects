@@ -18,7 +18,7 @@ export const validateFormInput = (input, errField, ok) => {
   //   inputType !== "cnf-password" &&
   //   !value.trim()
   // ) {
-  //   return;
+  //   return false;
   // }
   console.log("non password text");
 

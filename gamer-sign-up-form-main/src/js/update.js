@@ -16,10 +16,11 @@ export function normalizeText(errField) {
   errField.classList.remove("warning");
 }
 
+const masterImg = new Image();
+masterImg.src = "./assets/images/icon-alert.svg";
+
 function generateWarningSign() {
-  const img = document.createElement("img");
-  img.src = "./assets/images/icon-alert.svg";
-  img.alt = "error";
+  const img = masterImg.cloneNode();
   return img;
 }
 

@@ -16,6 +16,11 @@ export const validateText = (input, value, errField, ok, textChecks) => {
 };
 
 export const validateEmail = (input, value, errField, ok) => {
+  if (value.length === 0) {
+    showWarning(input, errField, ok, "Please provide an email.");
+    return false;
+  }
+  normalizeText(errField);
   const check = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const result = check.test(value);
   if (!result) {
@@ -25,7 +30,7 @@ export const validateEmail = (input, value, errField, ok) => {
       ok,
       "That doesn't look like a valid email. Proceed if it's intentional.",
     );
-    return true;
+    return false;
   }
   errField.textContent = "";
   ok.style.display = "block";

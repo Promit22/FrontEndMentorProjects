@@ -13,21 +13,20 @@ const textChecks = [
 export const validateFormInput = (input, errField, ok) => {
   const value = input.value;
   const inputType = input.dataset.validate;
-  // if (
-  //   inputType !== "password" &&
-  //   inputType !== "cnf-password" &&
-  //   !value.trim()
-  // ) {
-  //   return false;
-  // }
-  console.log("non password text");
+  let trimmedValue = null;
+  input.dataset.touched = "true";
+
+  if (inputType !== "password" && inputType !== "cnf-password") {
+    trimmedValue = value.trim();
+  }
+  console.log();
 
   if (inputType === "text") {
     console.log("value", value);
 
-    return validateText(input, value, errField, ok, textChecks);
+    return validateText(input, trimmedValue, errField, ok, textChecks);
   } else if (inputType === "email") {
-    return validateEmail(input, value, errField, ok);
+    return validateEmail(input, trimmedValue, errField, ok);
   } else if (inputType === "password") {
     const strength = input.parentElement.parentElement.querySelector(
       "#ps-strength-meters",

@@ -299,6 +299,10 @@ main {
         & > .ok {
           display: none;
         }
+
+        & > .ok.is-hidden {
+          display: inline;
+        }
         & > button:focus {
           border: 1px solid var(--Lime-500);
           outline: none;

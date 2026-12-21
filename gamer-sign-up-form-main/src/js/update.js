@@ -1,5 +1,5 @@
-export function showWarning(input, errField, ok, errText) {
-  if (errField.textContent) errField.replaceChildren();
+export function showWarning(input, errField, errText) {
+  // if (errField.textContent) errField.replaceChildren();
 
   errField.textContent = errText;
   errField.prepend(generateWarningSign());
@@ -7,9 +7,9 @@ export function showWarning(input, errField, ok, errText) {
   input.dataset.validate === "password"
     ? (errField.style.justifyContent = "flex-start")
     : "";
-  ok.style.display = "none";
+  // ok.style.display = "none";
   input.focus();
-  return;
+  return errText;
 }
 
 export function normalizeText(errField) {

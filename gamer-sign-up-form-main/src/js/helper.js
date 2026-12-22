@@ -1,19 +1,11 @@
 import { validateFormInput } from "./checker.js";
 import { normalizeText, showWarning, toggleErrVisibility } from "./update.js";
 
-// export const validateText = (input, value, errField, ok, textChecks) => {
-//   const result = textChecks.find(([check]) => check(value));
-//   console.log("result", result);
-
-//   if (result) {
-//     showWarning(input, errField, ok, result[1]);
-//     return false;
-//   }
-//   errField.textContent = "3-20 characters: letters, numbers, _ or -";
-//   ok.style.display = "block";
-//   normalizeText(errField);
-//   return true;
-// };
+const cStatus = document.getElementById("callsign-status");
+const eStatus = document.getElementById("email-status");
+const pStatus = document.getElementById("password-status");
+const cfStatus = document.getElementById("cnf-status");
+const tStatus = document.getElementById("term-status");
 
 export const validateText = (input, value, errField, ok, textChecks) => {
   const isEmpty = value.length === 0;
@@ -31,14 +23,20 @@ export const validateText = (input, value, errField, ok, textChecks) => {
 
   if (errField.textContent !== message && message !== "") {
     showWarning(input, errField, message);
+    cStatus.textContent = "too short";
+    // cStatus.classList.remove("status-good");
+    cStatus.classList.add("status-warning");
   } else if (message === "") {
     errField.textContent = "3-20 characters: letters, numbers, _ or -";
     normalizeText(errField);
+    cStatus.textContent = "OK";
+    cStatus.classList.remove("status-warning");
+    // cStatus.classList.add("status-passed");
   }
 
   const showOk = isValid && !isEmpty;
   ok.classList.toggle("is-hidden", showOk);
-  return isValid;
+  return message === "";
 };
 
 export const validateEmail = (input, value, errField, ok) => {
@@ -57,54 +55,19 @@ export const validateEmail = (input, value, errField, ok) => {
 
   if (errField.textContent !== message && message !== "") {
     showWarning(input, errField, message);
-  } else if (message === "") errField.replaceChildren();
+    eStatus.textContent = "malformed";
+    eStatus.classList.add("status-warning");
+  } else if (message === "") {
+    errField.replaceChildren();
+    eStatus.textContent = "ok";
+    eStatus.classList.remove("status-warning");
+  }
 
   const showOk = isValid && !isEmpty;
   ok.classList.toggle("is-hidden", showOk);
 
   return isValid;
 };
-
-// export const validateEmail = (input, value, errField, ok) => {
-//   let lastMsg = null;
-//   if (value.length === 0 && errField.dataset.updated === "false") {
-//     showWarning(input, errField, ok, "Please provide an email.");
-//     errField.dataset.updated = true;
-//     return false;
-//   } else {
-//     errField.dataset.updated = false;
-//   }
-
-//   normalizeText(errField);
-//   const check = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-//   const result = check.test(value);
-//   // console.log("errfield", errField.textContent, "lastmsg", lastMsg);
-//   const updated = errField.dataset;
-//   if (!result && errField.dataset.updated === "false") {
-//     console.log(
-//       "running warning function",
-//       "lastmsg",
-//       lastMsg !== errField.textContent,
-//     );
-//     errField.dataset.updated = true;
-//     lastMsg = showWarning(
-//       input,
-//       errField,
-//       ok,
-//       "That doesn't look like a valid email. Proceed if it's intentional.",
-//     );
-//     return false;
-//   }
-//   console.log("maybe not running the check", result, updated.updated);
-
-//   if (result) {
-//     errField.dataset.updated = false;
-//     errField.textContent = "";
-//     ok.style.display = "block";
-//     normalizeText(errField);
-//   }
-//   return true;
-// };
 
 export const validatePassword = (
   input,

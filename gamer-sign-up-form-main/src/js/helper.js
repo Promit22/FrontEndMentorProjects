@@ -77,6 +77,21 @@ export const validatePassword = (
   sgtStatus,
   ok,
 ) => {
+  const requirements = [
+    value.length >= 8,
+    /[A-Z]/.test(value),
+    /[a-z]/.test(value),
+    /[0-9]/.test(value),
+    /[!@#$%^&*]/.test(value),
+  ];
+
+  const levels = [
+    { name: "weak", threshold: 1, color: "var(--red-400)" },
+    { name: "fair", threshold: 2, color: "var(--amber-400)" },
+    { name: "good", threshold: 4, color: "var(--Lime-500)" },
+    { name: "excellent", threshold: 5, color: "var(--Lime-500)" },
+  ];
+
   if (value.length === 0) {
     toggleErrVisibility(errField);
     input.focus();
@@ -86,29 +101,14 @@ export const validatePassword = (
   errField.classList.remove("is-error");
   input.setCustomValidity("");
 
-  const requirements = [
-    value.length >= 8,
-    /[A-Z]/.test(value),
-    /[a-z]/.test(value),
-    /[0-9]/.test(value),
-    /[!@#$%^&*]/.test(value),
-  ];
-
   const passed = requirements.filter(Boolean).length;
-
-  const levels = [
-    { name: "weak", threshold: 1, color: "var(--red-400)" },
-    { name: "fair", threshold: 2, color: "var(--amber-400)" },
-    { name: "good", threshold: 4, color: "var(--Lime-500)" },
-    { name: "excellent", threshold: 5, color: "var(--Lime-500)" },
-  ];
 
   const level = levels.findLast((item) => passed >= item.threshold);
 
   const strengths = [...strength.children];
 
   strengths.forEach((s) => {
-    s.classList.remove("Weak", "Fair", "Strong", "Excellent");
+    s.classList.remove("weak", "fair", "good", "excellent");
   });
 
   if (level) {
@@ -116,28 +116,58 @@ export const validatePassword = (
     sgtStatus.textContent = level.name;
     sgtStatus.style.color = level.color;
     ok.style.display = "block";
-    return true;
+    return value.length >= 8;
   }
 
   ok.style.display = "none";
-  return true;
+  return false;
 };
 
 export const confirmPassword = (input, value, errField, ok) => {
   const password = document.getElementById("password").value;
   const matched = value === password;
-  if (!matched) {
-    if (!password.trim()) {
-      showWarning(input, errField, ok, "Set a password first!");
-      return false;
-    }
-    showWarning(input, errField, ok, "Password don't match!");
-    return false;
+  const isEmpty = value.length === 0;
+
+  const touched = input.dataset.touched === "true";
+  let message = "";
+
+  if (isEmpty) {
+    message = touched ? "Please confirm password." : "";
+  } else if (!matched) {
+    message = "Password doesn't match";
   }
-  ok.style.display = "block";
-  errField.textContent = "";
-  return true;
+
+  if (errField.textContent !== message && message !== "") {
+    showWarning(input, errField, message);
+    pStatus.textContent = "malformed";
+    pStatus.classList.add("status-warning");
+  } else if (message === "") {
+    errField.replaceChildren();
+    pStatus.textContent = "ok";
+    pStatus.classList.remove("status-warning");
+  }
+
+  const showOk = isValid && !isEmpty;
+  ok.classList.toggle("is-hidden", showOk);
+
+  return matched;
 };
+
+// export const confirmPassword = (input, value, errField, ok) => {
+//   const password = document.getElementById("password").value;
+//   const matched = value === password;
+//   if (!matched) {
+//     if (!password.trim()) {
+//       showWarning(input, errField, ok, "Set a password first!");
+//       return false;
+//     }
+//     showWarning(input, errField, ok, "Password don't match!");
+//     return false;
+//   }
+//   ok.style.display = "block";
+//   errField.textContent = "";
+//   return true;
+// };
 
 export const checkAllFields = (k) => {
   console.log("called checkallfields", k);

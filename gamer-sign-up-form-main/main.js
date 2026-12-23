@@ -4,7 +4,7 @@ import { checkAllFields } from "./src/js/helper.js";
 
 const form = document.getElementById("reg-form").querySelector("form");
 form.addEventListener(
-  "input",
+  "blur",
   (e) => {
     const input = e.target;
     const errField = input.closest(".field").querySelector(".caption");

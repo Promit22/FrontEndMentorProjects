@@ -14,12 +14,14 @@ export const validateFormInput = (input, errField, ok) => {
   const value = input.value;
   const inputType = input.dataset.validate;
   let trimmedValue = null;
-  input.dataset.touched = "true";
+  input.dataset.touched ||= "true";
 
   if (inputType !== "password" && inputType !== "cnf-password") {
     trimmedValue = value.trim();
   }
-  console.log();
+  if (trimmedValue && trimmedValue.length === 0) {
+    return false;
+  }
 
   if (inputType === "text") {
     console.log("value", value);

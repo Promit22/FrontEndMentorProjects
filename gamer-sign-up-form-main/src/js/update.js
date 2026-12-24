@@ -8,7 +8,7 @@ export function showWarning(input, errField, errText) {
     ? (errField.style.justifyContent = "flex-start")
     : "";
   // ok.style.display = "none";
-  input.focus();
+  // input.focus();
   return errText;
 }
 

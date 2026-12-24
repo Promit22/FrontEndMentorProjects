@@ -1,6 +1,6 @@
 import { validateFormInput } from "./src/js/checker.js";
 import { toggleVisibility } from "./src/js/update.js";
-import { checkAllFields } from "./src/js/helper.js";
+import { checkAllFields, validatePassword } from "./src/js/helper.js";
 
 const form = document.getElementById("reg-form").querySelector("form");
 form.addEventListener(
@@ -16,6 +16,18 @@ form.addEventListener(
   },
   true,
 );
+
+document.getElementById("password").addEventListener("input", (e) => {
+  const input = e.target;
+  input.dataset.touched = "true";
+  const errField = input.closest(".field").querySelector(".caption");
+  const ok = input.nextElementSibling
+    ? input.nextElementSibling.querySelector(".ok")
+    : "";
+  const strengths = document.getElementById("ps-strength-meters");
+  const sgtStatus = errField.querySelector("#pw-strength");
+  validatePassword(input, input.value, errField, strengths, sgtStatus, ok);
+});
 
 form.addEventListener("click", (e) => {
   const btn = e.target.closest(".pw-visibility");

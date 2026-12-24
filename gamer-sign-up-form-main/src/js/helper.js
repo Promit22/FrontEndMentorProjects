@@ -34,7 +34,9 @@ export const validateText = (input, value, errField, ok, textChecks) => {
     // cStatus.classList.add("status-passed");
   }
 
-  const showOk = isValid && !isEmpty;
+  console.log("result", result);
+
+  const showOk = !result && !isEmpty;
   ok.classList.toggle("is-hidden", showOk);
   return message === "";
 };
@@ -92,9 +94,10 @@ export const validatePassword = (
     { name: "excellent", threshold: 5, color: "var(--Lime-500)" },
   ];
 
-  if (value.length === 0) {
+  const touched = input.dataset.touched === "true";
+
+  if (value.length === 0 && touched) {
     toggleErrVisibility(errField);
-    input.focus();
     input.setCustomValidity("Use at least 8 characters!");
     return false;
   }
@@ -110,6 +113,8 @@ export const validatePassword = (
   strengths.forEach((s) => {
     s.classList.remove("weak", "fair", "good", "excellent");
   });
+
+  console.log("level", level);
 
   if (level) {
     strength.className = level.name;
@@ -139,15 +144,15 @@ export const confirmPassword = (input, value, errField, ok) => {
 
   if (errField.textContent !== message && message !== "") {
     showWarning(input, errField, message);
-    pStatus.textContent = "malformed";
-    pStatus.classList.add("status-warning");
+    cfStatus.textContent = "mismatch";
+    cfStatus.classList.add("status-warning");
   } else if (message === "") {
     errField.replaceChildren();
-    pStatus.textContent = "ok";
-    pStatus.classList.remove("status-warning");
+    cfStatus.textContent = "ok";
+    cfStatus.classList.remove("status-warning");
   }
 
-  const showOk = isValid && !isEmpty;
+  const showOk = matched && !isEmpty;
   ok.classList.toggle("is-hidden", showOk);
 
   return matched;

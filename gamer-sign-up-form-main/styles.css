@@ -356,6 +356,10 @@ main {
         }
       }
 
+      /* & > .caption > #err-content {
+        display: none;
+      } */
+
       & > .caption.is-error {
         & > #default-content {
           display: none;

@@ -44,5 +44,6 @@ export const toggleVisibility = (btn) => {
 };
 
 export const toggleErrVisibility = (errField) => {
-  errField.classList.add("is-error");
+  // errField.classList.add("is-error");
+  errField.classList.toggle("is-error");
 };

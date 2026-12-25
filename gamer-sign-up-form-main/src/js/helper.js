@@ -96,13 +96,28 @@ export const validatePassword = (
 
   const touched = input.dataset.touched === "true";
 
-  if (value.length === 0 && touched) {
-    toggleErrVisibility(errField);
+  if (value.length < 8 && touched) {
+    if (!errField.classList.contains("is-error")) toggleErrVisibility(errField);
     input.setCustomValidity("Use at least 8 characters!");
+    pStatus.textContent = "too short";
+    pStatus.classList.toggle("status-warning", value.length < 8);
+    ok.style.display = "none";
     return false;
   }
-  errField.classList.remove("is-error");
+
+  //fixia pw strength meter update
+  //pending status of pw
+  //pw status
+  //else get executed
+
+  console.log("length of value", value.length);
+  console.log("errfield", errField);
+
+  // errField.classList.remove("is-error");
   input.setCustomValidity("");
+  errField.classList.toggle("is-error", value.length >= 8);
+  pStatus.classList.toggle("status-warning", value.length >= 8);
+  toggleErrVisibility(errField);
 
   const passed = requirements.filter(Boolean).length;
 
@@ -117,11 +132,23 @@ export const validatePassword = (
   console.log("level", level);
 
   if (level) {
+    const short = value.length < 8;
     strength.className = level.name;
     sgtStatus.textContent = level.name;
     sgtStatus.style.color = level.color;
+    // if (short) {
+    //   toggleErrVisibility(errField);
+    //   pStatus.textContent === "too short"
+    //     ? ""
+    //     : (pStatus.textContent = "too short");
+    //   pStatus.classList.toggle("status-warning", short);
+    //   ok.style.display = "none";
+    // }
+    // if (short) return false;
     ok.style.display = "block";
-    return value.length >= 8;
+    pStatus.textContent = "ok";
+
+    return true;
   }
 
   ok.style.display = "none";

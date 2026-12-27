@@ -356,24 +356,19 @@ main {
         }
       }
 
-      /* & > .caption > #err-content {
+      & > .caption > img {
         display: none;
-      } */
+      }
 
       & > .caption.is-error {
         & > #default-content {
-          display: none;
+          /* display: none; */
+          color: var(--red-400);
         }
-        & > #err-content {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-        }
-      }
 
-      & > .caption > #err-content {
-        display: none;
-        color: var(--red-400);
+        & > img {
+          display: inline;
+        }
       }
     }
 
@@ -424,10 +419,25 @@ main {
         text-decoration: underline dotted var(--neutral-600);
       }
 
-      & > p {
+      & > .caption {
         position: absolute;
         left: 0;
         top: 100%;
+        display: block;
+      }
+    }
+
+    & > form > .field.term.invalid {
+      & > input {
+        border: 1px solid var(--red-400);
+      }
+
+      & > .caption {
+        color: var(--red-400);
+
+        & > img {
+          display: inline;
+        }
       }
     }
 
@@ -490,7 +500,6 @@ main {
     }
   }
 
-  /*main > img,*/
   #brand-column {
     & > #logo-container {
       width: 10rem;

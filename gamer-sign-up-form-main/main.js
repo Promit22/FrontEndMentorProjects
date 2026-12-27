@@ -7,10 +7,12 @@ form.addEventListener(
   "blur",
   (e) => {
     const input = e.target;
-    const errField = input.closest(".field").querySelector(".caption");
-    const ok = input.nextElementSibling
-      ? input.nextElementSibling.querySelector(".ok")
-      : "";
+    console.log("input", input, "input checked", input.checked);
+
+    const field = input.closest(".field");
+    const errField = field ? field.querySelector(".caption") : "";
+    const ok =
+      field.querySelector(".ok") || document.getElementById("fallBackOk");
 
     validateFormInput(input, errField, ok);
   },
@@ -36,18 +38,6 @@ form.addEventListener("click", (e) => {
   }
   toggleVisibility(btn);
 });
-
-// form.addEventListener("submit", (e) => {
-//   e.preventDefault();
-//   const formData = new FormData(form);
-//   formData.forEach((v, k) => {
-//     const passed = checkAllFields(k);
-//     console.log(passed);
-
-//     if (!passed) return;
-//   });
-//   console.log("everything is alright proceed to submission");
-// });
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();

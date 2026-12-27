@@ -3,6 +3,7 @@ import {
   validateEmail,
   validatePassword,
   confirmPassword,
+  termAgree,
 } from "./helper.js";
 
 const textChecks = [
@@ -38,6 +39,6 @@ export const validateFormInput = (input, errField, ok) => {
   } else if (inputType === "cnf-password") {
     return confirmPassword(input, value, errField, ok);
   } else {
-    // termAgree(input, )
+    return termAgree(input, errField);
   }
 };

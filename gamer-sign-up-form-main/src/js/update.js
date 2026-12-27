@@ -1,14 +1,10 @@
 export function showWarning(input, errField, errText) {
-  // if (errField.textContent) errField.replaceChildren();
-
   errField.textContent = errText;
   errField.prepend(generateWarningSign());
   errField.classList.add("warning");
   input.dataset.validate === "password"
     ? (errField.style.justifyContent = "flex-start")
     : "";
-  // ok.style.display = "none";
-  // input.focus();
   return errText;
 }
 
@@ -44,6 +40,5 @@ export const toggleVisibility = (btn) => {
 };
 
 export const toggleErrVisibility = (errField) => {
-  // errField.classList.add("is-error");
   errField.classList.toggle("is-error");
 };

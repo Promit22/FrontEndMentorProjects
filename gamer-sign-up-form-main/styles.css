@@ -378,7 +378,7 @@ main {
       font-size: 0.8rem;
       text-transform: none;
       position: relative;
-      margin-bottom: 4rem;
+      /* margin-bottom: 4rem; */
 
       & > .group > input {
         width: 1.5rem;
@@ -423,17 +423,21 @@ main {
         position: absolute;
         left: 0;
         top: 100%;
-        display: block;
+        display: none;
       }
     }
 
     & > form > .field.term.invalid {
-      & > input {
+      margin-bottom: 3rem;
+
+      & input {
         border: 1px solid var(--red-400);
       }
 
       & > .caption {
         color: var(--red-400);
+        display: flex;
+        gap: 0.5rem;
 
         & > img {
           display: inline;

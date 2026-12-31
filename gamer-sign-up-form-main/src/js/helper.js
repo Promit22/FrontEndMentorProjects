@@ -33,9 +33,6 @@ export const validateText = (input, value, errField, ok, textChecks) => {
     cStatus.classList.remove("status-warning");
     // cStatus.classList.add("status-passed");
   }
-
-  console.log("result", result);
-
   const showOk = !result && !isEmpty;
   ok.classList.toggle("is-hidden", showOk);
   return message === "";
@@ -151,8 +148,6 @@ export const confirmPassword = (input, value, errField, ok) => {
 
 export const termAgree = (input, field) => {
   const checked = input.checked;
-  console.log("from termagree", input);
-
   if (checked) {
     tStatus.textContent = "ok";
     tStatus.classList.remove("status-warning");
@@ -167,25 +162,17 @@ export const termAgree = (input, field) => {
 };
 
 export const checkAllFields = (k) => {
-  console.log("called checkallfields", k);
-
   const input = document.getElementById(k);
-  console.log("input from checkallfield", input);
-
   const field = input.closest(".field");
   const errField = field.querySelector(".caption");
   const ok = input.nextElementSibling
     ? input.nextElementSibling.querySelector(".ok")
     : "";
-  console.log(input, field, errField, ok);
-
   const passed = validateFormInput(
     input,
     input.type === "checkbox" ? field : errField,
     input.type !== "checkbox" ? ok : "",
   );
-  console.log("passed from checkfields", passed);
-
   return passed;
 };
 

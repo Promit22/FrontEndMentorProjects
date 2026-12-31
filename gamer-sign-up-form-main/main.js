@@ -8,8 +8,6 @@ form.addEventListener(
   (e) => {
     const input = e.target;
     if (input.type === "submit" || input.type === "") return;
-    console.log("input", input.type, "input checked", input.checked);
-
     const field = input.closest(".field");
     const errField = field ? field.querySelector(".caption") : "";
     const ok =
@@ -43,18 +41,16 @@ form.addEventListener("click", (e) => {
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   const formData = new FormData(form);
-  console.log("formdata", formData);
+
   if (!document.getElementById("term").checked) {
     formData.set("term", "agree");
   }
 
   const allPassed = Array.from(formData.keys()).every((key) => {
     const passed = checkAllFields(key);
-    console.log(key, passed);
     return passed;
   });
 
+  document.getElementById("progress").classList.toggle("ready", allPassed);
   if (!allPassed) return;
-
-  console.log("everything is alright proceed to submission");
 });

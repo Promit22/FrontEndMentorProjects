@@ -25,8 +25,6 @@ export const validateFormInput = (input, errField, ok) => {
   }
 
   if (inputType === "text") {
-    console.log("value", value);
-
     return validateText(input, trimmedValue, errField, ok, textChecks);
   } else if (inputType === "email") {
     return validateEmail(input, trimmedValue, errField, ok);

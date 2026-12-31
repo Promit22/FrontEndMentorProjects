@@ -162,10 +162,6 @@
                   At least 8 characters
                   <span id="pw-strength">Weak</span>
                 </span>
-                <!-- <span id="err-content"
-                  ><img src="./assets/images/icon-alert.svg" alt="" /> At least
-                  8 characters!
-                </span> -->
               </p>
             </div>
 
@@ -217,10 +213,21 @@
                 terms to continue
               </p>
             </div>
-            <button type="submit" class="submit">initialze account</button>
+            <button type="submit" class="submit" , id="submit" disabled>
+              initialze account
+            </button>
             <p id="log-in">Already an operator? <a href="">Log in</a></p>
           </form>
           <div id="form-footer"></div>
+        </div>
+        <div id="success">
+          <img src="./assets/images/icon-hex-check.svg" alt="" />
+          <h2>// Handshake Complete</h2>
+          <p>
+            Operator <span id="user-name"></span> provisioned. Your account is
+            ready.
+          </p>
+          <a href="">Continue to log in</a>
         </div>
         <div id="right-angle"></div>
       </section>

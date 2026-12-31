@@ -53,4 +53,6 @@ form.addEventListener("submit", (e) => {
 
   document.getElementById("progress").classList.toggle("ready", allPassed);
   if (!allPassed) return;
+  document.getElementById("submit").textContent = "Transmiting_";
+  setTimeout(() => {}, 4000);
 });
